@@ -88,7 +88,7 @@ export function LaneMobilePreview({
                   alt={lane.title}
                   fill
                   sizes="78vw"
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within:scale-[1.04] group-active:scale-[1.04]"
+                  className="object-contain p-2 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within:scale-[1.015] group-active:scale-[1.015]"
                 />
 
                 {/* bottom gradient for legibility */}
@@ -180,7 +180,7 @@ export function LaneMobilePreview({
         </Link>
 
         {/* footnote */}
-        <p className="mt-3 text-[8px] font-bold uppercase tracking-[0.2em] text-content/35">
+        <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-content/80">
           Pack sizes vary by style
         </p>
       </div>

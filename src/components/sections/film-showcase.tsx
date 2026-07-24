@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Play } from "lucide-react";
 import {
@@ -48,43 +48,56 @@ const captionItem: Variants = {
 // ─── component ───────────────────────────────────────────────────────────────
 
 export function FilmShowcase() {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
+  const [mediaReady, setMediaReady] = useState(false);
 
-  const handlePlay = useCallback(() => {
-    const el = videoRef.current;
-    if (!el) return;
-    const p = el.play();
-    if (p !== undefined) {
-      p.catch(() => {
-        // autoplay blocked — poster stays, no throw
-      });
-    }
+  const visibleVideos = useCallback(() => {
+    const section = sectionRef.current;
+    if (!section) return [];
+    return Array.from(section.querySelectorAll("video")).filter(
+      (video) => video.offsetParent !== null,
+    );
   }, []);
 
+  const handlePlay = useCallback(() => {
+    setMediaReady(true);
+    window.requestAnimationFrame(() => {
+      for (const video of visibleVideos()) {
+        video.play().catch(() => {
+          // Autoplay may be blocked; the poster remains a complete fallback.
+        });
+      }
+    });
+  }, [visibleVideos]);
+
   useEffect(() => {
-    const el = videoRef.current;
-    if (!el || prefersReduced) return;
+    const section = sectionRef.current;
+    if (!section || prefersReduced) return;
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            handlePlay();
-          } else {
-            el.pause();
-          }
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setMediaReady(true);
+          window.requestAnimationFrame(() => {
+            for (const video of visibleVideos()) {
+              video.play().catch(() => undefined);
+            }
+          });
+          return;
         }
+        for (const video of section.querySelectorAll("video")) video.pause();
       },
-      { threshold: 0.35 },
+      { threshold: 0.2, rootMargin: "160px 0px" },
     );
 
-    observer.observe(el);
+    observer.observe(section);
     return () => observer.disconnect();
-  }, [prefersReduced, handlePlay]);
+  }, [prefersReduced, visibleVideos]);
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Rangat Pehnawa — collection film"
       className="relative overflow-hidden bg-surface-inverse py-10 text-content-inverse md:py-14"
     >
@@ -129,13 +142,12 @@ export function FilmShowcase() {
 
             <div className="relative aspect-video w-full overflow-hidden bg-[#1c1d18]">
               <video
-                ref={videoRef}
-                src="/videos/background.mp4"
-                poster="/_next/image?url=%2Fimages%2Fhero.png&w=1280&q=75"
+                src={mediaReady ? "/videos/background.mp4" : undefined}
+                poster="/images/hero.png"
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload={mediaReady ? "metadata" : "none"}
                 aria-hidden
                 className="absolute inset-0 h-full w-full object-cover"
               />
@@ -236,13 +248,12 @@ export function FilmShowcase() {
             {/* left — video well, letterbox 21/9, max 420px tall */}
             <div className="relative w-[62%] shrink-0 overflow-hidden bg-[#1c1d18]" style={{ aspectRatio: "21/9", maxHeight: "420px" }}>
               <video
-                ref={videoRef}
-                src="/videos/background.mp4"
-                poster="/_next/image?url=%2Fimages%2Fhero.png&w=1280&q=75"
+                src={mediaReady ? "/videos/background.mp4" : undefined}
+                poster="/images/hero.png"
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload={mediaReady ? "metadata" : "none"}
                 aria-hidden
                 className="absolute inset-0 h-full w-full object-cover"
               />

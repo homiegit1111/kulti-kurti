@@ -88,7 +88,7 @@ export default function AboutPage() {
                 src="/images/foundernew.png"
                 alt="Harsh Jangid - Founder of Rangat Pehnawa"
                 fill
-                className="relative z-10 object-cover object-bottom grayscale transition-transform duration-[1.5s] ease-out group-hover:scale-105"
+                className="relative z-10 object-contain object-bottom grayscale transition-transform duration-[1.1s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
 

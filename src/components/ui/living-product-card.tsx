@@ -41,7 +41,7 @@ export const LivingProductCard = memo(function LivingProductCard({
     : 0;
 
   return (
-    <article className={`group flex h-full flex-col border border-line/15 bg-surface ${heightClass}`}>
+    <article className={`group flex h-full flex-col border border-line/15 bg-surface transition-colors duration-300 hover:border-line/35 ${heightClass}`}>
       <div className="relative overflow-hidden bg-surface-hover">
         <Link
           href={`/shop/${product.handle}`}
@@ -52,14 +52,14 @@ export const LivingProductCard = memo(function LivingProductCard({
             src={product.image}
             alt={product.title}
             fill
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="object-contain p-2.5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015] sm:p-3"
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 20vw"
           />
         </Link>
 
         {(soldOut || onSale || product.isNew) && (
           <span
-            className={`absolute left-0 top-0 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] ${
+            className={`absolute left-0 top-0 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
               onSale
                 ? "bg-accent-red text-content-inverse"
                 : product.isNew && !soldOut
@@ -79,7 +79,7 @@ export const LivingProductCard = memo(function LivingProductCard({
               ? `Remove ${product.title} from wishlist`
               : `Save ${product.title} to wishlist`
           }
-          className="absolute right-0 top-0 flex h-9 w-9 items-center justify-center bg-surface text-content transition-colors hover:bg-surface-inverse hover:text-content-inverse"
+          className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center bg-surface text-content transition-colors hover:bg-surface-inverse hover:text-content-inverse"
         >
           <motion.span
             key={isWishlisted ? "saved" : "unsaved"}
@@ -98,10 +98,10 @@ export const LivingProductCard = memo(function LivingProductCard({
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-content/45">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-content/45">
             {product.category}
           </p>
-          <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-content/35">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-content/35">
             {getStyleCode(product)}
           </p>
         </div>
@@ -112,17 +112,25 @@ export const LivingProductCard = memo(function LivingProductCard({
           </h3>
         </Link>
 
-        <div className="mt-4 border-t border-line/20 pt-3">
+        <div className="mt-3 flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.13em] text-content/45">
+          <span className="flex items-center gap-1.5">
+            <span className={`h-1.5 w-1.5 ${soldOut ? "bg-accent-red" : "bg-accent-lime"}`} />
+            {soldOut ? "Unavailable" : "Ready stock"}
+          </span>
+          <span>1 of {B2B_CONFIG.minimumOrderSets}-set MOQ</span>
+        </div>
+
+        <div className="mt-3 border-t border-line/20 pt-3">
           <div className="flex items-end justify-between gap-3">
             <div>
               <p className="text-base font-bold text-content">{formatPrice(setPrice)}</p>
-              <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.18em] text-content/45">
+              <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-content/45">
                 {SIZE_RATIO_LABEL} set
               </p>
             </div>
             <p className="text-right text-sm font-bold text-content/70">
               {formatPrice(perPiece)}
-              <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-content/40">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-content/40">
                 per pc
               </span>
             </p>
@@ -144,14 +152,14 @@ export const LivingProductCard = memo(function LivingProductCard({
           aria-label={
             soldOut
               ? `${product.title} is sold out`
-              : // Starts with the visible "Add set" text (WCAG 2.5.3 label in
+              : // Starts with the visible "Add 1 set" text (WCAG 2.5.3 label in
                 // name), then the product for screen-reader context.
-                `Add set — ${product.title} (${B2B_CONFIG.defaultLineSets} set)`
+                `Add 1 set — ${product.title} (${B2B_CONFIG.defaultLineSets} set)`
           }
-          className="mt-4 flex h-10 w-full items-center justify-center gap-2 border border-line/20 bg-surface text-[10px] font-bold uppercase tracking-[0.18em] text-content transition-colors hover:bg-surface-inverse hover:text-content-inverse disabled:cursor-not-allowed disabled:opacity-45"
+          className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 border border-line/20 bg-surface text-[10px] font-bold uppercase tracking-[0.16em] text-content transition-colors hover:bg-surface-inverse hover:text-content-inverse disabled:cursor-not-allowed disabled:opacity-45"
         >
           {soldOut ? <X className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
-          {soldOut ? "Sold out" : "Add set"}
+          {soldOut ? "Sold out" : "Add 1 set"}
         </button>
       </div>
     </article>

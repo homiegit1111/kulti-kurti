@@ -91,11 +91,11 @@ export function LanePreview({ active, total }: { active: Lane; total: number }) 
                   fill
                   sizes="(max-width: 1024px) 90vw, 44vw"
                   className={[
-                    "object-cover object-top",
+                    "object-contain p-3 lg:p-5",
                     // Slow scale on hover — disabled when reduced motion is on
                     reduced
                       ? ""
-                      : "transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]",
+                      : "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]",
                   ].join(" ")}
                 />
 

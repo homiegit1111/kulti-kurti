@@ -75,10 +75,10 @@ export function B2BHero({
         return true;
       },
     );
-    return ordered.slice(0, 4);
+    return ordered.slice(0, 3);
   }, [heroProduct, products]);
 
-  const SLIDE_MS = 5200;
+  const SLIDE_MS = 6500;
   useEffect(() => {
     if (reduce || paused || !inView || plates.length <= 1) return;
     const id = setInterval(
@@ -104,7 +104,7 @@ export function B2BHero({
   return (
     <section
       ref={ref}
-      className="linebook-hero relative min-h-[100svh] overflow-hidden bg-surface-inverse pt-28 text-content-inverse sm:pt-32 lg:pt-28"
+      className="linebook-hero relative overflow-hidden bg-surface-inverse pt-24 text-content-inverse sm:pt-28 lg:min-h-[100svh] lg:pt-24"
     >
       <div className="linebook-grid absolute inset-0" />
 
@@ -122,7 +122,7 @@ export function B2BHero({
           MOBILE LAYOUT  (hidden at lg+)
           Stacked flow: kicker → headline → plate → stats → copy → CTAs
       ───────────────────────────────────────────────────────────────── */}
-      <div className="relative mx-auto flex flex-col px-4 pb-8 pt-4 sm:px-6 lg:hidden">
+      <div className="relative mx-auto flex max-w-2xl flex-col px-4 pb-7 pt-3 sm:px-6 lg:hidden">
         {/* 1. Kicker */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -145,10 +145,10 @@ export function B2BHero({
                 : { staggerChildren: 0.08, delayChildren: 0.08 },
             },
           }}
-          className="mb-5 select-none font-sans font-black uppercase leading-[0.82] tracking-[-0.04em]"
-          style={{ fontSize: "clamp(3rem,15vw,5.5rem)" }}
+          className="mb-4 select-none font-sans font-black uppercase leading-[0.82] tracking-[-0.055em]"
+          style={{ fontSize: "clamp(2.8rem,13.5vw,5.15rem)" }}
         >
-          {(["New", "Indian", "Wholesale"] as const).map((word, index) => (
+          {(["Indian", "Wholesale"] as const).map((word, index) => (
             <motion.span
               key={word}
               variants={{
@@ -172,6 +172,32 @@ export function B2BHero({
           ))}
         </motion.h1>
 
+        {/* Conversion actions stay above the first mobile fold; the product plate
+            then acts as proof rather than delaying the buying decision. */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={intro(0.28, 0.55)}
+          className="mb-5 flex gap-2"
+        >
+          <Link
+            href="/shop"
+            className="group flex min-h-12 flex-1 items-center justify-center gap-3 bg-accent-lime px-5 text-[10px] font-bold uppercase tracking-[0.18em] text-on-accent transition-colors active:bg-white"
+          >
+            Open line book
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-active:-translate-y-0.5 group-active:translate-x-0.5" />
+          </Link>
+          <a
+            href={catalogRequestUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-12 w-12 items-center justify-center border border-[#f1eee5]/30 transition-colors active:border-accent-lime active:text-accent-lime"
+            aria-label="Request catalogue on WhatsApp"
+          >
+            <MessageCircle className="h-4 w-4" />
+          </a>
+        </motion.div>
+
         {/* 3. Product plate — in-flow block, full width, NO scroll transform.
             The frame + crop marks are static from the first paint (the empty
             projector gate); the slide itself wipes in via PlateCurtain. */}
@@ -182,7 +208,7 @@ export function B2BHero({
           <span className="hero-plate-mark hero-plate-mark--bl" aria-hidden />
           <span className="hero-plate-mark hero-plate-mark--br" aria-hidden />
 
-          <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#1c1d18]">
+          <div className="relative h-[min(52svh,500px)] min-h-[310px] w-full overflow-hidden bg-[#1c1d18] sm:min-h-[380px]">
             <PlateExposure reduce={reduce} delay={0.3}>
               <PlateStack
                 plates={plates}
@@ -267,36 +293,12 @@ export function B2BHero({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={intro(0.6, 0.55)}
-          className="mb-6 text-sm leading-6 text-content-inverse/65"
+          className="text-sm leading-6 text-content-inverse/65"
         >
           A working catalogue for boutiques and resellers: actual size
           availability, set pricing and direct ordering without retail noise.
         </motion.p>
 
-        {/* 6. CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={intro(0.7, 0.55)}
-          className="flex gap-2"
-        >
-          <Link
-            href="/shop"
-            className="group flex min-h-[52px] flex-1 items-center justify-center gap-3 bg-accent-lime px-5 text-[9px] font-bold uppercase tracking-[0.2em] text-on-accent transition-colors hover:bg-white"
-          >
-            Open line book
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
-          <a
-            href={catalogRequestUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[52px] w-[52px] items-center justify-center border border-[#f1eee5]/30 transition-colors hover:border-accent-lime hover:text-accent-lime"
-            aria-label="Request catalogue on WhatsApp"
-          >
-            <MessageCircle className="h-4 w-4" />
-          </a>
-        </motion.div>
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────
@@ -320,7 +322,7 @@ export function B2BHero({
           style={{ y: primaryY }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="hero-plate group absolute right-0 top-[8%] z-20 h-[54%] w-[66%] bg-[#292a24] p-2 sm:right-[4%] sm:h-[66%] sm:w-[52%] sm:p-2.5 lg:right-[8%] lg:top-[4%] lg:h-[76%] lg:w-[41%]"
+          className="hero-plate group absolute right-[7%] top-[4%] z-20 h-[72%] w-[39%] bg-[#292a24] p-2.5 xl:right-[9%] xl:w-[38%]"
         >
           <span className="hero-plate-mark hero-plate-mark--tl" aria-hidden />
           <span className="hero-plate-mark hero-plate-mark--tr" aria-hidden />
@@ -397,7 +399,7 @@ export function B2BHero({
               src={secondary.image}
               alt={secondary.title}
               fill
-              className="object-cover"
+              className="object-contain p-2"
               sizes="15vw"
             />
             <span className="absolute bottom-2 left-2 bg-surface-2 px-2 py-1 text-[7px] font-bold uppercase tracking-[0.18em] text-content">
@@ -419,7 +421,7 @@ export function B2BHero({
                   : { staggerChildren: 0.09, delayChildren: 0.1 },
               },
             }}
-            className="select-none font-sans text-[clamp(4.2rem,12.7vw,12.5rem)] font-black uppercase leading-[0.72] tracking-[-0.085em]"
+            className="select-none font-sans text-[clamp(4.1rem,11.4vw,10.8rem)] font-black uppercase leading-[0.76] tracking-[-0.075em]"
           >
             {["New", "Indian", "Wholesale"].map((word, index) => (
               <motion.span
@@ -508,11 +510,9 @@ export function B2BHero({
 }
 
 /**
- * One-time exposure settle for the plate photography: the slide comes in a
- * touch hot (brightness 1.14) and eases to true over ~1.15s — a projector
- * bulb reaching temperature. Runs once, never loops. Wraps only the image
- * stack so the price chip's backdrop-blur (a sibling) is unaffected. Under
- * reduced motion it completes instantly.
+ * One-time exposure settle for the plate photography. Opacity stays on the
+ * compositor, unlike an animated filter, so the reveal remains smooth on
+ * mid-range mobile devices. Reduced motion completes it instantly.
  */
 function PlateExposure({
   children,
@@ -526,8 +526,8 @@ function PlateExposure({
   return (
     <motion.div
       className="absolute inset-0"
-      initial={{ filter: "brightness(1.14)" }}
-      animate={{ filter: "brightness(1)" }}
+      initial={{ opacity: 0.92 }}
+      animate={{ opacity: 1 }}
       transition={reduce ? { duration: 0 } : { duration: 1.15, delay, ease: EASE }}
     >
       {children}
@@ -601,7 +601,7 @@ function PlateStack({
             fill
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
-            className="object-cover"
+            className="object-contain p-3 sm:p-5 lg:p-7"
             sizes={sizes}
           />
         </motion.div>

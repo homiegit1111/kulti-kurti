@@ -305,7 +305,7 @@ export function Navbar() {
             type="button"
             onClick={() => setIsSearchOpen(true)}
             aria-label="Open search"
-            className="flex h-9 w-9 items-center justify-center border border-line/20 text-content transition-colors hover:border-accent-red hover:bg-accent-red hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime"
+            className="flex h-10 w-10 items-center justify-center border border-line/20 text-content transition-colors hover:border-accent-red hover:bg-accent-red hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-lime"
           >
             <Search className="h-4 w-4" strokeWidth={1.9} />
           </button>
@@ -320,7 +320,7 @@ export function Navbar() {
                 <button
                   type="button"
                   aria-label="Open menu"
-                  className="flex h-9 items-center gap-2 border border-line/20 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-content transition-colors hover:border-line hover:bg-surface-inverse hover:text-content-inverse"
+                  className="flex h-10 items-center gap-2 border border-line/20 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-content transition-colors hover:border-line hover:bg-surface-inverse hover:text-content-inverse"
                 />
               }
             >

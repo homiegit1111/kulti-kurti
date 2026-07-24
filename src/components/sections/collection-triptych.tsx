@@ -136,7 +136,7 @@ function TriptychDesktop({ reduce }: { reduce: boolean }) {
 
   return (
     <div
-      className="mx-auto flex h-[68vh] max-h-[760px] min-h-[520px] max-w-[1600px] border-y-2 border-line px-4 sm:px-6 lg:px-10"
+      className="mx-auto flex h-[clamp(460px,60vh,680px)] max-w-[1600px] border-y-2 border-line px-4 sm:px-6 lg:px-10"
       onMouseLeave={() => setActive(DEFAULT_ACTIVE)}
     >
       <div className="flex w-full">
@@ -148,7 +148,7 @@ function TriptychDesktop({ reduce }: { reduce: boolean }) {
               className="relative overflow-hidden border-line [&:not(:first-child)]:border-l-2"
               style={{ flexGrow: growFor(i), flexBasis: 0 }}
               animate={{ flexGrow: growFor(i) }}
-              transition={{ duration: 1.0, ease: EASE_EXPO }}
+              transition={{ duration: 0.7, ease: EASE_EXPO }}
               onMouseEnter={() => setActive(i)}
               onFocusCapture={() => setActive(i)}
             >
@@ -260,16 +260,20 @@ function TriptychMobile({ reduce }: { reduce: boolean }) {
       {COLLECTIONS.map((c, i) => {
         const isOpen = i === open;
         return (
-          <motion.button
+          <motion.div
             key={c.handle}
-            type="button"
-            onClick={() => setOpen(i)}
             whileTap={reduce ? undefined : { scale: 0.985 }}
-            aria-expanded={isOpen}
             className="relative block w-full overflow-hidden border-line text-left [&:not(:first-child)]:border-t-2"
             animate={{ height: isOpen ? "72vw" : "21vw" }}
             transition={{ duration: reduce ? 0 : 0.85, ease: EASE_EXPO }}
           >
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-expanded={isOpen}
+              aria-label={`${isOpen ? "Collapse" : "Expand"} ${c.title} collection`}
+              className="absolute inset-0 z-10 w-full focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent-lime"
+            />
             <PanelImage collection={c} isActive={isOpen} reduce={reduce} />
             <div
               aria-hidden
@@ -297,7 +301,7 @@ function TriptychMobile({ reduce }: { reduce: boolean }) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, ease: EASE_QUINT, delay: 0.1 }}
-                  className="absolute inset-0 flex flex-col justify-end p-5"
+                  className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-end p-5"
                 >
                   <span
                     aria-hidden
@@ -318,7 +322,7 @@ function TriptychMobile({ reduce }: { reduce: boolean }) {
                     <Link
                       href={`/collections/${c.handle}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 border-2 border-white px-3.5 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white"
+                      className="pointer-events-auto inline-flex items-center gap-1.5 border-2 border-white px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white"
                     >
                       Open set
                       <ArrowUpRight className="h-3 w-3" strokeWidth={2.5} />
@@ -328,7 +332,7 @@ function TriptychMobile({ reduce }: { reduce: boolean }) {
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.button>
+          </motion.div>
         );
       })}
     </div>
@@ -365,9 +369,9 @@ function PanelImage({
     // Slow settle-zoom on the active panel — the luxury tell. Wraps the images
     // so the scale actually applies to them.
     <motion.div
-      className="absolute inset-0"
-      animate={{ scale: reduce ? 1 : isActive ? 1.05 : 1 }}
-      transition={{ duration: 1.4, ease: EASE_QUINT }}
+      className="absolute inset-0 bg-[#1c1d18]"
+      animate={{ scale: reduce ? 1 : isActive ? 1.015 : 1 }}
+      transition={{ duration: 0.9, ease: EASE_QUINT }}
     >
       {collection.images.map((src, i) => (
         <motion.div
@@ -382,7 +386,7 @@ function PanelImage({
             alt={i === 0 ? `${collection.title} collection` : ""}
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover"
+            className="object-contain p-2 sm:p-3 lg:p-4"
           />
         </motion.div>
       ))}
