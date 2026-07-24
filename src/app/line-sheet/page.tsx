@@ -208,7 +208,7 @@ export default async function LineSheetPage() {
                         src={product.image}
                         alt={product.title}
                         fill
-                        className="object-cover"
+                        className="object-contain p-2 print:p-1"
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 264px"
                       />
                     </div>

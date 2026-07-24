@@ -124,7 +124,7 @@ export default function CartPage() {
                           src={item.image}
                           alt={item.title}
                           fill
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                          className="object-contain p-1.5 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                           sizes="130px"
                         />
                       </Link>

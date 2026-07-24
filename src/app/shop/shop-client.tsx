@@ -187,9 +187,9 @@ function ShopContent({
     <div className="bg-surface min-h-screen text-content font-sans flex flex-col">
       <Navbar />
 
-      <main className="flex-1 relative z-10 pt-28 lg:pt-36 pb-32">
+      <main className="relative z-10 flex-1 pb-32 pt-28 lg:pt-32">
         {/* Editorial catalogue header */}
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 mb-12">
+        <div className="mx-auto mb-8 max-w-[1600px] px-4 sm:px-6 lg:mb-10 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -199,8 +199,8 @@ function ShopContent({
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="eyebrow mb-4">Wholesale line book / Catalogue</p>
-                <h1 className="font-sans font-black uppercase leading-[0.82] tracking-[-0.06em] text-[clamp(3rem,10vw,8.5rem)]">
-                  <span className="block">The</span>
+                <h1 className="font-sans text-[clamp(2.8rem,8vw,6.8rem)] font-black uppercase leading-[0.84] tracking-[-0.055em]">
+                  <span className="block">Wholesale</span>
                   {/* stroke uses the content token — a hardcoded ink stroke
                       made this line invisible in dark mode */}
                   <span className="block text-transparent [-webkit-text-stroke:1px_var(--content)] sm:ml-[6vw]">
@@ -243,36 +243,6 @@ function ShopContent({
               <span key={spec} className="flex items-center gap-2">
                 <span className="h-1 w-1 bg-accent-lime" aria-hidden="true" />
                 {spec}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Marquee — ink + lime. overflow-hidden is load-bearing: the w-max
-            rail is wider than the viewport and would otherwise stretch the
-            document sideways (horizontal scroll + dead gutter). */}
-        <div className="mb-10 overflow-hidden border-y border-line bg-surface-inverse py-3 text-content-inverse">
-          <div className="flex w-max animate-marquee gap-8 whitespace-nowrap px-4">
-            {[
-              "Daily cotton kurtis",
-              "Office-ready fits",
-              "Fresh color drops",
-              "Bulk deals",
-              "WhatsApp catalog",
-              "Price-smart styles",
-              "Daily cotton kurtis",
-              "Office-ready fits",
-              "Fresh color drops",
-              "Bulk deals",
-              "WhatsApp catalog",
-              "Price-smart styles",
-            ].map((item, index) => (
-              <span
-                key={`${item}-${index}`}
-                className="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.18em]"
-              >
-                {item}
-                <span className="h-1.5 w-1.5 shrink-0 bg-accent-lime" />
               </span>
             ))}
           </div>

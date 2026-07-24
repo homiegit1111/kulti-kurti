@@ -230,6 +230,30 @@ function TradePlateDetail({ product }: { product: MockProduct }) {
             Reseller pricing / Proforma
           </span>
         </div>
+
+        <div className="mt-5 lg:hidden">
+          <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-content/50">
+            <span className={`h-1.5 w-1.5 ${soldOut ? "bg-accent-red" : "bg-accent-lime"}`} />
+            {soldOut ? "Out of stock" : "Ready stock"}
+          </div>
+          <h1 className="text-3xl font-black uppercase leading-[0.9] tracking-[-0.045em]">
+            {product.title}
+          </h1>
+          <div className="mt-3 flex items-end justify-between border-b border-line/20 pb-4">
+            <p className="text-2xl font-black tabular-nums tracking-[-0.03em]">
+              {formatPrice(perPiece)}
+              <span className="ml-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-content/45">
+                / piece
+              </span>
+            </p>
+            <p className="text-right text-sm font-bold tabular-nums">
+              {formatPrice(setPrice)}
+              <span className="block text-[9px] uppercase tracking-[0.14em] text-content/45">
+                set of {B2B_CONFIG.setSize}
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* ── MAIN: STAGE (left) + CONSOLE (right) ── */}
@@ -291,7 +315,7 @@ function TradePlateDetail({ product }: { product: MockProduct }) {
       >
         <div className="flex items-stretch">
           <div className="flex flex-col justify-center px-4 py-2.5 flex-1 min-w-0">
-            <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-content-inverse/55">
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-content-inverse/60">
               {selectedSets} set{selectedSets > 1 ? "s" : ""} ·{" "}
               {economics.totalPieces} pcs · + GST at invoice
             </span>
@@ -493,7 +517,7 @@ function ImageStage({
               conflicting aspect is dropped so the plate fills the full 7-col
               track at a viewport-capped height (sticky top-28 + 11rem offset
               leaves 4rem clearance — the plate is always fully in view). */}
-          <div className="relative w-full aspect-[4/5] lg:aspect-auto lg:h-[min(calc(100vh-11rem),840px)] overflow-hidden bg-surface-hover/60">
+          <div className="relative h-[min(52svh,500px)] min-h-[320px] w-full overflow-hidden bg-surface-hover/60 sm:h-[min(60svh,620px)] lg:h-[min(calc(100vh-11rem),840px)]">
             {/* Soft studio glow keyed warm — gallery matting, not empty space */}
             <div className="product-stage-glow absolute inset-0" aria-hidden />
 
@@ -521,7 +545,7 @@ function ImageStage({
                   src={product.images[activeImageIndex]}
                   alt={product.title}
                   fill
-                  className="object-contain p-4 sm:p-6 lg:p-8"
+                  className="object-contain p-3 sm:p-5 lg:p-8"
                   priority
                   sizes="(max-width: 1024px) 100vw, 55vw"
                 />

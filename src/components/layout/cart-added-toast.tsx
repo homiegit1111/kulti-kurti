@@ -41,7 +41,7 @@ export function CartAddedToast() {
                   src={addedNotice.image}
                   alt=""
                   fill
-                  className="object-cover"
+                  className="object-contain p-1"
                   sizes="44px"
                 />
               </div>

@@ -55,12 +55,16 @@ export function RevealGroup({
   stagger = 0.09,
   delayChildren = 0.05,
   as = "div",
+  tabIndex,
+  ariaLabel,
 }: {
   children: ReactNode;
   className?: string;
   stagger?: number;
   delayChildren?: number;
   as?: "div" | "section" | "ul";
+  tabIndex?: number;
+  ariaLabel?: string;
 }) {
   const Tag = motion[as];
   return (
@@ -72,6 +76,8 @@ export function RevealGroup({
         hidden: {},
         visible: { transition: { staggerChildren: stagger, delayChildren } },
       }}
+      tabIndex={tabIndex}
+      aria-label={ariaLabel}
       className={className}
     >
       {children}

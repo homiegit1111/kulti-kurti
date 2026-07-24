@@ -86,8 +86,17 @@ export function RackBuilder({ racks }: { racks: RackPlan[] }) {
             </p>
           </motion.div>
 
+          <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.18em] text-content/45 md:hidden">
+            Swipe to compare racks →
+          </p>
+
           {/* rack plates */}
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-8">
+          <div
+            role="region"
+            aria-label="Pre-built wholesale racks"
+            tabIndex={0}
+            className="hide-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-red sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:mt-14 lg:grid-cols-3 lg:gap-8"
+          >
             {racks.map((rack, rackIndex) => {
               const orderValue = rack.items.reduce(
                 (sum, p) => sum + (p.salePrice ?? p.price),
@@ -100,7 +109,7 @@ export function RackBuilder({ racks }: { racks: RackPlan[] }) {
                 <motion.article
                   key={rack.name}
                   variants={fadeUp}
-                  className="flex flex-col border border-line/25 bg-surface"
+                  className="flex w-[88vw] max-w-[420px] shrink-0 snap-start flex-col border border-line/25 bg-surface md:w-auto md:max-w-none"
                 >
                   {/* 2×2 style mosaic */}
                   <div className="relative">
@@ -117,7 +126,7 @@ export function RackBuilder({ racks }: { racks: RackPlan[] }) {
                             alt={p.title}
                             fill
                             sizes="(max-width: 768px) 45vw, 220px"
-                            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                            className="object-contain p-2 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                           />
                         </Link>
                       ))}

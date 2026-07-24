@@ -4,6 +4,7 @@ import { ArrowRight, Boxes, Download, Factory, MessageCircle, Ruler } from "luci
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { StickyMobileB2BCta } from "@/components/b2b/sticky-mobile-b2b-cta";
+import { TradeValueStrip } from "@/components/b2b/trade-value-strip";
 import { B2B_CONFIG } from "@/lib/b2b/config";
 import { buildCatalogRequestUrl } from "@/lib/b2b/whatsapp";
 import { getPerPiecePrice } from "@/lib/b2b/pricing";
@@ -106,7 +107,11 @@ export default async function HomePage() {
           catalogRequestUrl={catalogRequestUrl}
         />
 
+        <TradeValueStrip catalogRequestUrl={catalogRequestUrl} />
+
         <BuyerLanes lanes={lanes} />
+
+        <RackBuilder racks={racks} />
 
         <section className="bg-surface px-4 py-16 text-content sm:px-6 lg:px-10 lg:py-24">
           <div className="mx-auto max-w-[1600px]">
@@ -121,12 +126,17 @@ export default async function HomePage() {
                   </h2>
                 </Reveal>
               </div>
-              <p className="max-w-[34ch] text-sm leading-6 text-content/60">
+              <p className="max-w-[34ch] text-sm leading-6 text-content/85">
                 Maker-direct wholesale built for boutiques and resellers — no retail markup, no minimum-order theatre. Buy exactly what your rail needs.
               </p>
             </div>
 
-            <RevealGroup stagger={0.08} className="mt-10 grid gap-4 md:grid-cols-3 lg:mt-12 lg:gap-6">
+            <RevealGroup
+              stagger={0.08}
+              tabIndex={0}
+              ariaLabel="Wholesale buying benefits"
+              className="hide-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-red md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0 lg:mt-12 lg:gap-6"
+            >
               {[
                 {
                   Icon: Boxes,
@@ -150,7 +160,10 @@ export default async function HomePage() {
                 const featured = index === 2;
                 const { Icon } = pillar;
                 return (
-                  <RevealItem key={pillar.title}>
+                  <RevealItem
+                    key={pillar.title}
+                    className="w-[86vw] max-w-sm shrink-0 snap-start md:w-auto md:max-w-none"
+                  >
                     <div
                       className={`tier-card group relative flex h-full flex-col justify-between overflow-hidden p-6 lg:p-8 ${
                         featured
@@ -210,7 +223,7 @@ export default async function HomePage() {
             </RevealGroup>
 
             <div className="mt-8 flex flex-col gap-4 border-t border-line/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-[46ch] text-[11px] font-semibold uppercase tracking-[0.14em] text-content/45">
+              <p className="max-w-[46ch] text-[11px] font-semibold uppercase tracking-[0.14em] text-content/65">
                 One set = {B2B_CONFIG.setSize} pieces · sizes {B2B_CONFIG.sizeRatio.join(" / ")} · settle on WhatsApp or the bulk desk
               </p>
               <Link href="/bulk-order" className="linebook-button linebook-button--dark shrink-0">
@@ -219,10 +232,6 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-
-        <RackBuilder racks={racks} />
-
-        <FilmShowcase />
 
         <CollectionTriptych />
 
@@ -260,7 +269,7 @@ export default async function HomePage() {
                         src={product.image}
                         alt={product.title}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="object-contain p-1 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                         sizes="80px"
                       />
                     </div>
@@ -309,6 +318,8 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        <FilmShowcase />
 
         <InstagramGallery />
 
