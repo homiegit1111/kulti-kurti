@@ -60,12 +60,12 @@ export default function AboutPage() {
                 About us / The house
               </p>
               <h1 className="mt-4 max-w-[12ch] text-[clamp(3rem,8vw,8rem)] font-black uppercase leading-[0.8] tracking-[-0.075em]">
-                Preserving the past, sculpting the future.
+                The house behind the line.
               </h1>
             </div>
             <p className="max-w-[30ch] text-sm leading-6 text-content/60">
-              Rangat Pehnawa bridges historic Indian craftsmanship with
-              contemporary, minimalist design.
+              A Bengaluru studio making handloom-informed kurtis for boutiques
+              and resellers — cut for daily wear, priced for resale.
             </p>
           </div>
 
@@ -116,8 +116,8 @@ export default function AboutPage() {
                   &ldquo;
                 </span>
                 <h3 className="relative z-10 mb-6 text-2xl font-black uppercase leading-[0.95] tracking-[-0.03em] md:text-3xl lg:text-4xl">
-                  We don&apos;t just sell clothes; we curate a lifestyle of
-                  modern elegance infused with heritage.
+                  We run a working line, not a lookbook — real stock, set
+                  pricing, dispatch you can plan a shop floor around.
                 </h3>
                 <div className="relative z-10 flex items-center gap-3">
                   <span className="h-px w-8 bg-accent-red" />

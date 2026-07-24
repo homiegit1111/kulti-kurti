@@ -11,7 +11,7 @@ import { getStyleCode } from "@/lib/b2b/style-code";
 import { formatPrice, getProducts } from "@/lib/commerce/catalog";
 import { B2BHero } from "@/components/sections/b2b-hero";
 import BuyerLanes from "@/components/sections/buyer-lanes";
-import { DeskMath, type DeskLane } from "@/components/sections/desk-math";
+import { RackBuilder, type RackPlan } from "@/components/sections/rack-builder";
 import { FilmShowcase } from "@/components/sections/film-showcase";
 import { CollectionTriptych } from "@/components/sections/collection-triptych";
 import { InstagramGallery } from "@/components/sections/instagram-gallery";
@@ -27,28 +27,52 @@ export default async function HomePage() {
     path: "/",
   });
 
-  // Desk-math cost lanes: entry / core / premium picked from the live line so
-  // the margin planner always quotes real per-piece pricing.
+  // Pre-built racks: three curated four-style mixes composed from the live
+  // catalog. Each rack = exactly minimumOrderSets sets (1 per style) so one
+  // tap lands an MOQ-ready cart. Composition is price/category-led with a
+  // cheapest-first fill so racks stay complete even on a thin catalog.
   const byPrice = [...products].sort(
     (a, b) => (a.salePrice ?? a.price) - (b.salePrice ?? b.price),
   );
-  const lanePicks = [
-    byPrice[0],
-    byPrice[Math.floor(byPrice.length / 2)],
-    byPrice[byPrice.length - 1],
-  ].filter(Boolean);
-  const laneNames = ["Entry lane", "Core lane", "Premium lane"];
-  const deskLanes: DeskLane[] = [
-    ...new Map(lanePicks.map((p) => [p.id, p])).values(),
-  ].map((p, i) => {
-    const setPrice = p.salePrice ?? p.price;
-    return {
-      label: laneNames[i] ?? "Lane",
-      code: getStyleCode(p),
-      setPrice,
-      perPiece: getPerPiecePrice(setPrice),
-    };
-  });
+  const buildRack = (
+    name: string,
+    note: string,
+    primary: typeof products,
+  ): RackPlan | null => {
+    const items: typeof products = [];
+    const seen = new Set<string>();
+    for (const pool of [primary, byPrice]) {
+      for (const p of pool) {
+        if (items.length >= B2B_CONFIG.minimumOrderSets) break;
+        if (seen.has(p.id)) continue;
+        seen.add(p.id);
+        items.push(p);
+      }
+    }
+    return items.length >= B2B_CONFIG.minimumOrderSets
+      ? { name, note, items }
+      : null;
+  };
+  const racks: RackPlan[] = [
+    buildRack(
+      "The Entry Rack",
+      "Lowest per-piece cost in the line — the fastest sell-through mix.",
+      byPrice,
+    ),
+    buildRack(
+      "The Daily Rack",
+      "Office cottons and everyday kurtis for the weekday wall.",
+      products.filter((p) => ["Kurtis", "Co-ords"].includes(p.category)),
+    ),
+    buildRack(
+      "The Festive Rack",
+      "Occasion pieces — sarees, lehengas and embroidered sets.",
+      products.filter((p) =>
+        ["Sarees", "Lehengas"].includes(p.category) ||
+        /embroider|silk|georgette/i.test(p.title),
+      ),
+    ),
+  ].filter((r): r is RackPlan => r !== null);
 
   const buyingProducts = products.slice(0, 5);
   const lanes = buyingProducts.map((product, index) => {
@@ -196,7 +220,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <DeskMath lanes={deskLanes} />
+        <RackBuilder racks={racks} />
 
         <FilmShowcase />
 

@@ -2095,11 +2095,18 @@ a,
     background-color: #0f0c08 !important;
 }
 
-/* Primary/outline CTAs are fully tokenized in their base rules
-   (var(--surface-inverse) / --content-inverse / --content / --on-accent),
-   so they flip for dark mode with no override needed. Do NOT re-add
-   hardcoded .dark .btn-luxe* rules — that drift is what made buttons
-   unreadable in dark mode. */
+/* Primary CTAs: tokenized in the base rule (ink block on paper in light
+   mode). In dark mode the base tokens resolve to raised-slate-on-near-black
+   — right for large SECTIONS, but a button melts into the page (the
+   "washed grey button" bug on /login, /contact, ink CTA bands). The
+   override below stays fully tokenized (NEVER hardcode hexes here — that
+   was the original drift): primary flips to a paper-light block with
+   page-ink text, mirroring light mode's weight. Hover keeps the lime
+   sweep + on-accent ink from the base rule. */
+.dark .btn-luxe {
+    background: var(--content);
+    color: var(--surface);
+}
 
 /* Editorial form field underline. */
 .dark .field-luxe {
