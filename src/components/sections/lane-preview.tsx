@@ -33,7 +33,7 @@ export function LanePreview({ active, total }: { active: Lane; total: number }) 
 
   return (
     // Root: fills the parent column (parent is responsible for lg:block visibility)
-    <div className="relative h-full w-full min-h-[620px] bg-surface-inverse overflow-hidden">
+    <div className="relative h-full w-full min-h-[560px] bg-surface-inverse overflow-hidden">
 
       {/* ── Linebook grid backdrop — same catalogue identity as the hero ── */}
       <div className="linebook-grid absolute inset-0" aria-hidden />

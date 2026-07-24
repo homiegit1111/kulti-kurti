@@ -51,7 +51,7 @@ export default function BuyerLanes({ lanes }: BuyerLanesProps) {
 
       {/* DESKTOP (lg and up): the editorial index list drives the large
           catalogue-plate preview on the right via hover/focus. */}
-      <div className="mx-auto hidden max-w-[1600px] lg:grid lg:min-h-[760px] lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto hidden max-w-[1600px] lg:grid lg:min-h-[640px] lg:grid-cols-[1.2fr_0.8fr]">
         <div className="border-r border-line/20 px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
           <motion.div
             variants={headerVariants}
@@ -102,7 +102,7 @@ export default function BuyerLanes({ lanes }: BuyerLanesProps) {
                     0{index + 1}
                   </span>
                   <div>
-                    <h3 className={`text-xl font-bold leading-tight tracking-[-0.025em] transition-transform duration-300 sm:text-3xl ${activeIndex === index ? "translate-x-2" : "group-hover:translate-x-2"}`}>
+                    <h3 className={`text-lg font-black uppercase leading-tight tracking-[-0.03em] transition-transform duration-300 sm:text-2xl ${activeIndex === index ? "translate-x-2" : "group-hover:translate-x-2"}`}>
                       {lane.title}
                     </h3>
                     <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-content/45">
