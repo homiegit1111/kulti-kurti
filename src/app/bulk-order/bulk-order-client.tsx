@@ -11,6 +11,7 @@ import { useCart } from "@/lib/cart-context";
 import { B2B_CONFIG, SIZE_RATIO_LABEL } from "@/lib/b2b/config";
 import { calculateWholesaleTotals, getPerPiecePrice } from "@/lib/b2b/pricing";
 import { MoqProgress } from "@/components/b2b/moq-progress";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 import { WholesaleTrustBar } from "@/components/b2b/wholesale-trust-bar";
 import { getStyleCode } from "@/lib/b2b/style-code";
 import { buildCatalogRequestUrl } from "@/lib/b2b/whatsapp";
@@ -127,8 +128,12 @@ export default function BulkOrderClient() {
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
                 <div className="flex flex-wrap gap-5 text-[10px] font-bold uppercase tracking-[0.16em] text-content/50">
-                  <span>{totalSets} sets</span>
-                  <span>{totalPieces} pcs</span>
+                  <span className="tabular-nums">
+                    <AnimatedNumber value={totalSets} /> sets
+                  </span>
+                  <span className="tabular-nums">
+                    <AnimatedNumber value={totalPieces} /> pcs
+                  </span>
                   <span className="text-content">{totals.appliedTier?.label || "MOQ pending"}</span>
                   <span className="text-accent-red">{totals.discountPercent}% savings</span>
                 </div>

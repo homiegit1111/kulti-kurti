@@ -24,13 +24,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import {
-  motion,
-  AnimatePresence,
-  useMotionValue,
-  animate,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Reveal } from "@/components/ui/reveal";
@@ -50,6 +44,7 @@ import { getPerPiecePrice, calculateGstBreakdown } from "@/lib/b2b/pricing";
 import { getStyleCode } from "@/lib/b2b/style-code";
 import { buildProductInquiryUrl } from "@/lib/b2b/whatsapp";
 import { ResellerMarginEstimator } from "@/components/b2b/reseller-margin-estimator";
+import { AnimatedPrice } from "@/components/ui/animated-number";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -128,27 +123,9 @@ export default function ProductDetailPage({
   );
 }
 
-/* ── Live-counting rupee figure: rolls to its new value like an order
-   calculator. Snaps instantly under prefers-reduced-motion. ── */
-function AnimatedRupees({ value }: { value: number }) {
-  const reduce = useReducedMotion();
-  const mv = useMotionValue(value);
-  const [display, setDisplay] = useState(value);
-
-  useEffect(() => {
-    // Reduced motion: skip the roll entirely and render `value` directly
-    // (below), so the effect never sets state synchronously.
-    if (reduce) return;
-    const controls = animate(mv, value, {
-      duration: 0.5,
-      ease: EASE,
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [value, reduce, mv]);
-
-  return <>{formatPrice(reduce ? value : display)}</>;
-}
+/* Live-counting rupee figure — now the shared desk-calculator primitive so
+   cart/checkout/drawer roll identically. */
+const AnimatedRupees = AnimatedPrice;
 
 function TradePlateDetail({ product }: { product: MockProduct }) {
   const reduce = useReducedMotion();
@@ -738,9 +715,20 @@ function BuyConsole({
             >
               <Minus className="h-4 w-4" strokeWidth={2.5} />
             </button>
-            <div className="w-14 flex flex-col items-center justify-center border-x-2 border-line leading-none">
+            <div className="w-14 flex flex-col items-center justify-center overflow-hidden border-x-2 border-line leading-none">
               <span className="text-xl font-black tabular-nums">
-                {String(selectedSets).padStart(2, "0")}
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={selectedSets}
+                    initial={{ y: 12, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -12, opacity: 0 }}
+                    transition={{ duration: 0.2, ease: EASE }}
+                    className="inline-block"
+                  >
+                    {String(selectedSets).padStart(2, "0")}
+                  </motion.span>
+                </AnimatePresence>
               </span>
               <span className="text-[7px] font-bold uppercase tracking-[0.12em] text-content/45 mt-0.5">
                 sets
@@ -846,9 +834,17 @@ function BuyConsole({
               wishlisted ? "Remove from line sheet" : "Save to line sheet"
             }
           >
-            <Heart
-              className={`w-4 h-4 transition-all group-hover:scale-110 ${wishlisted ? "fill-accent-red text-accent-red" : "text-content/40 group-hover:text-accent-red"}`}
-            />
+            <motion.span
+              key={wishlisted ? "saved" : "unsaved"}
+              initial={{ scale: 1.45 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="inline-flex"
+            >
+              <Heart
+                className={`w-4 h-4 transition-all group-hover:scale-110 ${wishlisted ? "fill-accent-red text-accent-red" : "text-content/40 group-hover:text-accent-red"}`}
+              />
+            </motion.span>
             <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-content/55 group-hover:text-content transition-colors">
               Save
             </span>

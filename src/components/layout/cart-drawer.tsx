@@ -6,8 +6,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart-context";
 import { formatPrice } from "@/lib/commerce/catalog";
+import { AnimatedPrice } from "@/components/ui/animated-number";
 import { ArrowRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   calculateWholesaleTotals,
   calculateGstBreakdown,
@@ -25,6 +26,14 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * the page — every action routes to `/cart`.
  */
 export function CartDrawer() {
+  const reduce = useReducedMotion();
+  // First paint must not pop — only genuine count CHANGES acknowledge.
+  // (async callback keeps react-hooks/set-state-in-effect satisfied)
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 0);
+    return () => clearTimeout(t);
+  }, []);
   const [hoverOpen, setHoverOpen] = useState(false);
   const [suppressReopen, setSuppressReopen] = useState(false);
   const hideTimeout = useRef<NodeJS.Timeout | null>(null);
@@ -81,7 +90,16 @@ export function CartDrawer() {
         className="flex items-center gap-1 py-4 text-[10px] font-bold uppercase tracking-[0.2em] text-content transition-colors hover:text-accent-red focus:outline-none"
         aria-label={`Open cart, ${itemCount} sets`}
       >
-        Cart <span className="font-bold text-accent-red">[{itemCount}]</span>
+        Cart{" "}
+        <motion.span
+          key={itemCount}
+          initial={mounted && !reduce ? { scale: 1.7 } : false}
+          animate={{ scale: 1 }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="inline-block font-bold text-accent-red"
+        >
+          [{itemCount}]
+        </motion.span>
       </Link>
 
       {/* Desktop hover preview — brutalist editorial glance, not the full cart */}
@@ -187,7 +205,7 @@ export function CartDrawer() {
                   <div className="space-y-1.5">
                     <PreviewRow
                       label="Subtotal"
-                      value={formatPrice(totals.subtotal)}
+                      value={<AnimatedPrice value={totals.subtotal} />}
                     />
                     {totals.discountAmount > 0 && (
                       <PreviewRow
@@ -238,7 +256,7 @@ function PreviewRow({
   accent,
 }: {
   label: string;
-  value: string;
+  value: React.ReactNode;
   accent?: boolean;
 }) {
   return (

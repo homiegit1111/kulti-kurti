@@ -22,6 +22,7 @@ import { validateCartMOQ } from "@/lib/b2b/validation";
 import { buildPaymentHelpUrl, buildWholesaleWhatsAppUrl } from "@/lib/b2b/whatsapp";
 import { getStyleCode } from "@/lib/b2b/style-code";
 import { formatPrice } from "@/lib/commerce/catalog";
+import { AnimatedPrice } from "@/components/ui/animated-number";
 import {
   trackBeginWhatsappOrder,
   trackEvent,
@@ -555,7 +556,7 @@ export default function CheckoutPage() {
                         <>
                           <Summary
                             label="Gross"
-                            value={formatPrice(totals.baseSubtotal)}
+                            value={<AnimatedPrice value={totals.baseSubtotal} />}
                           />
                           <Summary
                             label={`Tier discount ${totals.discountPercent}%`}
@@ -563,7 +564,7 @@ export default function CheckoutPage() {
                           />
                         </>
                       )}
-                      <Summary label="Final total" value={formatPrice(totals.subtotal)} strong />
+                      <Summary label="Final total" value={<AnimatedPrice value={totals.subtotal} />} strong />
                     </div>
                   </div>
 
@@ -754,7 +755,7 @@ function Summary({
 }: {
   label: string;
   type?: string;
-  value: string;
+  value: React.ReactNode;
   strong?: boolean;
 }) {
   return (

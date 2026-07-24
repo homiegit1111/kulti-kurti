@@ -19,6 +19,7 @@ import { validateCartMOQ } from "@/lib/b2b/validation";
 import { buildWholesaleWhatsAppUrl } from "@/lib/b2b/whatsapp";
 import { getStyleCode } from "@/lib/b2b/style-code";
 import { MoqProgress } from "@/components/b2b/moq-progress";
+import { AnimatedNumber, AnimatedPrice } from "@/components/ui/animated-number";
 import {
   trackBeginWhatsappOrder,
   trackMoqBlockedCheckout,
@@ -70,7 +71,8 @@ export default function CartPage() {
             </div>
             {items.length > 0 && (
               <p className="pb-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-content/45">
-                {itemCount} sets / {totals.totalPieces} pcs
+                <AnimatedNumber value={itemCount} /> sets /{" "}
+                <AnimatedNumber value={totals.totalPieces} /> pcs
               </p>
             )}
           </motion.div>
@@ -184,8 +186,19 @@ export default function CartPage() {
                               >
                                 <Minus className="h-3 w-3" strokeWidth={1.5} />
                               </button>
-                              <span className="w-10 border-x border-line/25 text-center text-xs font-bold leading-9 tabular-nums">
-                                {item.quantity}
+                              <span className="relative w-10 overflow-hidden border-x border-line/25 text-center text-xs font-bold leading-9 tabular-nums">
+                                <AnimatePresence mode="popLayout" initial={false}>
+                                  <motion.span
+                                    key={item.quantity}
+                                    initial={{ y: 10, opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    exit={{ y: -10, opacity: 0 }}
+                                    transition={{ duration: 0.2, ease: EASE }}
+                                    className="inline-block"
+                                  >
+                                    {item.quantity}
+                                  </motion.span>
+                                </AnimatePresence>
                               </span>
                               <button
                                 onClick={() =>
@@ -258,11 +271,11 @@ export default function CartPage() {
                       <div className="mb-6 space-y-3.5 border-t border-[#f1eee5]/25 pt-6">
                         <LadderRow
                           label="Subtotal"
-                          value={formatPrice(totals.subtotal)}
+                          value={<AnimatedPrice value={totals.subtotal} />}
                         />
                         <LadderRow
                           label={`GST ${gst.gstRateLabel}${gst.isMixed ? " (mixed)" : ""}`}
-                          value={formatPrice(gst.gstAmount)}
+                          value={<AnimatedPrice value={gst.gstAmount} />}
                         />
                       </div>
 
@@ -273,8 +286,8 @@ export default function CartPage() {
                         <span className="pb-1 text-[10px] font-bold uppercase tracking-[0.25em] text-content-inverse/70">
                           Est. invoice total
                         </span>
-                        <span className="text-4xl font-black tracking-[-0.03em]">
-                          {formatPrice(gst.grandTotal)}
+                        <span className="text-4xl font-black tabular-nums tracking-[-0.03em]">
+                          <AnimatedPrice value={gst.grandTotal} />
                         </span>
                       </div>
 
@@ -350,7 +363,7 @@ function LadderRow({
   accent,
 }: {
   label: string;
-  value: string;
+  value: React.ReactNode;
   accent?: boolean;
 }) {
   return (

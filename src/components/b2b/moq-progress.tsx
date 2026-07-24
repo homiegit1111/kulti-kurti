@@ -29,7 +29,12 @@ export function MoqProgress({
         <span>{progress}%</span>
       </div>
       <div className={`h-1.5 ${track}`}>
-        <div className={`h-full ${fill} transition-all`} style={{ width: `${progress}%` }} />
+        <div
+          className={`h-full ${fill} transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            progress >= 100 ? "moq-arrived" : ""
+          }`}
+          style={{ width: `${progress}%` }}
+        />
       </div>
       <p className={`mt-3 text-xs leading-relaxed ${copy}`}>
         {remainingSets > 0

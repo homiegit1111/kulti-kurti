@@ -4,6 +4,7 @@ import { memo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, Plus, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { formatPrice, type MockProduct } from "@/lib/commerce/catalog";
 import { useCart } from "@/lib/cart-context";
 import { B2B_CONFIG, SIZE_RATIO_LABEL } from "@/lib/b2b/config";
@@ -80,10 +81,18 @@ export const LivingProductCard = memo(function LivingProductCard({
           }
           className="absolute right-0 top-0 flex h-9 w-9 items-center justify-center bg-surface text-content transition-colors hover:bg-surface-inverse hover:text-content-inverse"
         >
-          <Heart
-            className={isWishlisted ? "h-4 w-4 fill-accent-red text-accent-red" : "h-4 w-4"}
-            strokeWidth={1.7}
-          />
+          <motion.span
+            key={isWishlisted ? "saved" : "unsaved"}
+            initial={{ scale: 1.45 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex"
+          >
+            <Heart
+              className={isWishlisted ? "h-4 w-4 fill-accent-red text-accent-red" : "h-4 w-4"}
+              strokeWidth={1.7}
+            />
+          </motion.span>
         </button>
       </div>
 

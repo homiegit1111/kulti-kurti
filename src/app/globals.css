@@ -2228,3 +2228,36 @@ a,
         animation: none !important;
     }
 }
+
+/* ── Liveness layer ─────────────────────────────────────────────────────────
+   Press-feel on every primary/outline CTA: buttons physically depress. The
+   MOQ bar throws a one-time lime pulse the moment an order clears minimum.
+   All of it is gated for reduced motion. */
+@media not (prefers-reduced-motion: reduce) {
+    .btn-luxe,
+    .btn-luxe-outline,
+    .linebook-button,
+    .linebook-button--dark {
+        transition-property: transform, color, background-color, border-color;
+        transition-duration: 0.16s;
+        transition-timing-function: ease-out;
+    }
+    .btn-luxe:active,
+    .btn-luxe-outline:active,
+    .linebook-button:active,
+    .linebook-button--dark:active {
+        transform: translateY(1px) scale(0.985);
+    }
+
+    .moq-arrived {
+        animation: moq-arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1;
+    }
+    @keyframes moq-arrive {
+        0% {
+            box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-lime) 70%, transparent);
+        }
+        100% {
+            box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent-lime) 0%, transparent);
+        }
+    }
+}
