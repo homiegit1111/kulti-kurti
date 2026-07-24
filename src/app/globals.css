@@ -75,7 +75,10 @@
     --content-inverse: #f1eee5;/* text on dark blocks (cream)        */
     --line: #171814;           /* hairline borders (used with alpha) */
     --accent-lime: #d8ff4f;    /* signature accent                   */
-    --accent-red: #cc2f4a;     /* secondary accent                   */
+    --accent-red: #c02745;     /* secondary accent — darkened from #cc2f4a
+                                  so 9px bold labels clear WCAG on paper
+                                  (4.78:1 vs 4.24) and white-on-red rises
+                                  to 5.8:1; dark theme has its own value  */
     /* Ink that sits ON a solid accent fill (lime/white chips & CTAs).
        Pinned dark in BOTH themes: the lime/white surface is bright in dark
        mode too, so text on it must stay dark ink or it becomes unreadable.
@@ -944,27 +947,33 @@ a,
    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 /* â”€â”€ Eyebrow / overline microlabel â”€â”€ */
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: #cc2f4a;
-}
+/* In @layer components so color utilities (text-accent-lime etc.) can
+   override — unlayered, this class silently beat Tailwind's layered
+   utilities and forced footer "lime" eyebrows to render red-on-ink.
+   Color tokenized (was hardcoded #cc2f4a, stuck at the pre-WCAG red). */
+@layer components {
+    .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--accent-red);
+    }
 
-.eyebrow::before {
-    content: "";
-    display: block;
-    width: 1.75rem;
-    height: 2px;
-    background: #cc2f4a;
-}
+    .eyebrow::before {
+        content: "";
+        display: block;
+        width: 1.75rem;
+        height: 2px;
+        background: var(--accent-red);
+    }
 
-.eyebrow--bare::before {
-    display: none;
+    .eyebrow--bare::before {
+        display: none;
+    }
 }
 
 /* â”€â”€ Primary CTA: charcoal block w/ gold sweep â”€â”€ */
@@ -2111,10 +2120,10 @@ a,
 /* Editorial form field underline. */
 .dark .field-luxe {
     color: var(--content);
-    border-bottom-color: hsl(40 22% 91% / 0.25);
+    border-bottom-color: color-mix(in srgb, var(--content) 28%, transparent);
 }
 .dark .field-luxe::placeholder {
-    color: hsl(40 22% 91% / 0.32);
+    color: color-mix(in srgb, var(--content) 34%, transparent);
 }
 .dark .field-luxe:focus {
     border-bottom-color: var(--accent-lime);

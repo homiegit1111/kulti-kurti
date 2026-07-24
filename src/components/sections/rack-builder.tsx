@@ -160,7 +160,11 @@ export function RackBuilder({ racks }: { racks: RackPlan[] }) {
                     <div className="mt-4 flex items-end justify-between gap-4">
                       <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-content/45">
                         {rack.items.length} sets · {totalPieces} pcs
-                        <span className="mt-0.5 block text-accent-lime brightness-[0.72] dark:brightness-100">
+                        <span className="mt-0.5 flex items-center gap-1.5 text-content/70">
+                          <span
+                            className="h-1.5 w-1.5 shrink-0 bg-accent-lime"
+                            aria-hidden="true"
+                          />
                           Clears MOQ
                         </span>
                       </p>

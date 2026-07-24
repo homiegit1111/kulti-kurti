@@ -52,7 +52,9 @@ export function LanePreview({ active, total }: { active: Lane; total: number }) 
               className="inline-block w-1.5 h-1.5 rounded-full bg-accent-red"
               aria-hidden
             />
-            <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-accent-red">
+            {/* cream on the ink band (red text was ~3:1 here); the red dot
+                keeps the stamp identity */}
+            <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-content-inverse/65">
               Plate {plateLabel}
             </span>
           </span>

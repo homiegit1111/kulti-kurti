@@ -116,7 +116,7 @@ export default function CartPage() {
                     >
                       <Link
                         href={`/shop/${item.handle}`}
-                        className="relative aspect-square w-24 shrink-0 overflow-hidden bg-surface-hover md:w-32"
+                        className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden bg-surface-hover md:w-28"
                       >
                         <Image
                           src={item.image}

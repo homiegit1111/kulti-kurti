@@ -352,7 +352,7 @@ export function Footer() {
               </a>
             </li>
             <li className="pt-2">
-              <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.24em] text-accent-red">
+              <span className="mb-1 block text-[9px] font-bold uppercase tracking-[0.24em] text-accent-lime">
                 Studio
               </span>
               3rd Floor, NR Complex, 36,

@@ -508,7 +508,7 @@ export default function CheckoutPage() {
                   <div className="divide-y divide-line/15">
                     {items.map((item) => (
                       <div key={item.id} className="flex gap-4 p-4 sm:p-6">
-                        <div className="relative h-24 w-20 shrink-0 overflow-hidden bg-[#d4d0c5]">
+                        <div className="relative h-24 w-20 shrink-0 overflow-hidden bg-surface-hover">
                           <Image src={item.image} alt={item.title} fill className="object-cover" sizes="80px" />
                         </div>
                         <div className="flex flex-1 flex-col gap-2">
